@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b46"><title>My Shop Manager</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+ <div class="logo"><div class="logo-mark">M</div><div><b>MY SHOP</b><small>MANAGER PRO</small></div></div>
+ <div class="shop-chip"><span class="live-dot"></span> SHOP OVERVIEW</div>
+ <nav class="side-nav">
+  <button class="nav-item active" data-tab="dashboard"><span>▦</span> Dashboard</button>
+  <button class="nav-item" data-tab="entry"><span>＋</span> New Entry</button>
+  <button class="nav-item" data-tab="register"><span>▤</span> Daily Register</button>
+  <button class="nav-item" data-tab="accounts"><span>◈</span> Cash & Accounts</button>
+ </nav>
+ <div class="sidebar-bottom"><div class="help-card"><b>Need help?</b><small>Keep your shop records organized every day.</small></div><small class="version">MY SHOP MANAGER · PRO</small></div>
+</aside>
+<main class="main">
+ <header class="topbar"><div><div class="eyebrow">YOUR BUSINESS AT A GLANCE</div><h1 id="pageTitle">Dashboard</h1></div><div class="top-actions"><div class="sync-pill"><i></i><span id="syncText">Waiting for setup</span></div><button id="loginBtn" class="google-btn">Sign in with Google</button><div class="avatar">S</div></div></header>
+ <div class="notice" id="status">Setup required: add your Firebase project details in firebase-config.js.</div>
+ <section id="dashboard" class="page">
+  <div class="welcome-row"><div><h2>Welcome back!</h2><p>Here’s what’s happening in your shop today.</p></div><div class="date-pill" id="today"></div></div>
+  <div class="metric-grid">
+   <article class="metric-card"><div class="metric-top"><span>Today's Sales</span><span class="metric-icon blue">↗</span></div><strong id="sale">Rs. 0</strong><small class="muted">Total income today</small></article>
+   <article class="metric-card"><div class="metric-top"><span>Today's Expenses</span><span class="metric-icon orange">↘</span></div><strong id="expense">Rs. 0</strong><small class="muted">Total expenses today</small></article>
+   <article class="metric-card"><div class="metric-top"><span>Today's Net</span><span class="metric-icon green">✓</span></div><strong id="net">Rs. 0</strong><small class="muted">Sales minus expenses</small></article>
+   <article class="metric-card"><div class="metric-top"><span>Total Account Balance</span><span class="metric-icon violet">◈</span></div><strong id="total">Rs. 0</strong><small class="muted">Across all accounts</small></article>
+  </div>
+  <div class="content-grid">
+   <article class="surface"><div class="section-head"><div><h3>Quick Actions</h3><p>Manage your daily shop activity</p></div></div><div class="quick-grid"><button class="quick-action" data-tab="entry"><span class="quick-icon blue">＋</span><b>Add New Entry</b><small>Record sale or expense</small></button><button class="quick-action" data-tab="register"><span class="quick-icon teal">▤</span><b>Daily Register</b><small>View today's entries</small></button><button class="quick-action" data-tab="accounts"><span class="quick-icon violet">◈</span><b>Account Balances</b><small>Manage opening balances</small></button></div></article>
+   <article class="surface account-summary"><div class="section-head"><div><h3>Account Overview</h3><p>Your available balances</p></div><button class="text-btn" data-tab="accounts">Manage</button></div><div id="miniBalances" class="mini-balances"></div></article>
+  </div>
+  <article class="surface recent"><div class="section-head"><div><h3>Recent Transactions</h3><p>Your latest shop entries</p></div><button class="text-btn" data-tab="register">View register →</button></div><div class="table-wrap"><table><thead><tr><th>TIME</th><th>TYPE</th><th>DEPARTMENT</th><th>ACCOUNT</th><th class="right">AMOUNT</th></tr></thead><tbody id="recentEntries"><tr><td colspan="5" class="empty">No transactions yet</td></tr></tbody></table></div></article>
+ </section>
+ <section id="entry" class="page hidden"><div class="page-intro"><h2>Create a new entry</h2><p>Record money coming into or going out of your business.</p></div><article class="surface form-surface"><div class="form-title"><span class="form-symbol">＋</span><div><h3>Transaction details</h3><p>Fill in the information below</p></div></div><div class="formgrid">
+  <label>ENTRY TYPE<select id="type"><option value="sale">Sale / Income</option><option value="expense">Expense</option></select></label>
+  <label>DEPARTMENT<select id="department"><option>Mobile Repairing</option><option>Mobile Accessories</option><option>Photocopy / Printing</option><option>Stationery</option><option>Mobile Load</option><option>Mobile Packages</option><option>JazzCash</option><option>Easypaisa</option><option>Electricity Bills</option><option>Gas Bills</option><option>Purchase</option><option>Business Expense</option><option>Other Income</option><option>Other</option></select></label>
+  <label>AMOUNT (PKR)<input id="amount" type="number" min="0" step="0.01" placeholder="Enter amount"></label>
+  <label>PAYMENT ACCOUNT<select id="account"><option>Cash Box</option><option>JazzCash</option><option>Easypaisa</option><option>Bank</option></select></label>
+  <label>DATE<input id="entryDate" type="date"></label><label>NOTE (OPTIONAL)<input id="note" maxlength="120" placeholder="Add a short note"></label>
+ </div><div class="form-footer"><span class="muted">Please check the details before saving.</span><button class="primary" id="saveBtn">Save Transaction <span>→</span></button></div></article></section>
+ <section id="register" class="page hidden"><div class="page-intro"><h2>Daily Register</h2><p>All your daily transactions in one place.</p></div><article class="surface"><div class="filter-row"><label>SELECT DATE<input id="filterDate" type="date"></label></div><div class="table-wrap"><table><thead><tr><th>TIME</th><th>TYPE</th><th>DEPARTMENT</th><th>ACCOUNT</th><th class="right">AMOUNT</th></tr></thead><tbody id="entries"><tr><td colspan="5" class="empty">No transactions for this date</td></tr></tbody></table></div></article></section>
+ <section id="accounts" class="page hidden"><div class="page-intro"><h2>Cash & Accounts</h2><p>Set the money already available before starting your new records.</p></div><div class="account-grid" id="balanceList"></div><article class="surface form-surface"><div class="form-title"><span class="form-symbol">◈</span><div><h3>Opening Balances</h3><p>Existing money is your opening balance, not today's sale.</p></div></div><div class="formgrid"><label>CASH BOX (PKR)<input type="number" id="balCash" min="0"></label><label>JAZZCASH (PKR)<input type="number" id="balJazz" min="0"></label><label>EASYPAISA (PKR)<input type="number" id="balEasy" min="0"></label><label>BANK (PKR)<input type="number" id="balBank" min="0"></label></div><div class="form-footer"><span class="muted">Enter your current available balances.</span><button class="primary" id="saveBalances">Save Opening Balances →</button></div></article></section>
+ <footer>© My Shop Manager · Your business, organized.</footer>
+</main>
+</div>
+<nav class="mobile-nav"><button class="active" data-tab="dashboard"><span>▦</span>Home</button><button data-tab="entry"><span>＋</span>Entry</button><button data-tab="register"><span>▤</span>Register</button><button data-tab="accounts"><span>◈</span>Accounts</button></nav>
+<script type="module" src="app.js"></script>
+</body></html>
